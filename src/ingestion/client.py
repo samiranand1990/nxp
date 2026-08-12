@@ -34,8 +34,8 @@ class ElectricityMapsClient:
         full_url = response.url
         return response.json(), full_url
 
-    def get_power_breakdown_latest(self, zone: str | None = None) -> tuple[dict, str]:
-        return self._get("/power-breakdown/latest", {"zone": zone or self.config.zone})
+    def get_electricity_mix_history(self, zone: str | None = None) -> tuple[dict, str]:
+        return self._get("/electricity-mix/history", {"zone": zone or self.config.zone})
 
-    def get_power_exchange_latest(self, zone1: str, zone2: str) -> tuple[dict, str]:
-        return self._get("/exchange/latest", {"zone1": zone1, "zone2": zone2})
+    def get_electricity_flows_history(self, zone: str | None = None) -> tuple[dict, str]:
+        return self._get("/electricity-flows/history", {"zone": zone or self.config.zone})

@@ -51,4 +51,4 @@ def test_check_gold_daily_mix_passes_for_real_aggregation_output(spark):
     silver_df = silver_df.withColumn("datetime", silver_df["datetime"].cast("timestamp"))
 
     gold_df = build_daily_relative_mix(silver_df)
-    check_gold_daily_mix(gold_df)  # should not raise
+    check_gold_daily_mix(gold_df)

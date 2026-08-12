@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 def ingest_electricity_mix(client: ElectricityMapsClient, config: Config) -> None:
     """Fetch the latest FR power breakdown and store it immutably in Bronze."""
     try:
-        payload, source_url = client.get_power_breakdown_latest(config.zone)
+        payload, source_url = client.get_electricity_mix_history(config.zone)
     except Exception:
         logger.exception("Failed to fetch electricity mix; skipping Bronze write")
         return

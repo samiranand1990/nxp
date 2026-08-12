@@ -7,23 +7,19 @@ from src.ingestion.client import ElectricityMapsClient
 
 logger = logging.getLogger(__name__)
 
-# France's interconnected neighbor zones.
-FR_NEIGHBOR_ZONES = ["BE", "DE", "ES", "GB", "IT-NO", "CH"]
-
 
 def ingest_electricity_flows(client: ElectricityMapsClient, config: Config) -> None:
-    """Fetch the latest cross-border exchange with each FR neighbor and store it in Bronze."""
-    for neighbor in FR_NEIGHBOR_ZONES:
-        try:
-            payload, source_url = client.get_power_exchange_latest(config.zone, neighbor)
-        except Exception:
-            logger.exception("Failed to fetch electricity flow FR<->%s; skipping", neighbor)
-            continue
+    """Fetch the last 24h of hourly cross-border exchange for FR (all neighbors in one call) and store it in Bronze."""
+    try:
+        payload, source_url = client.get_electricity_flows_history(config.zone)
+    except Exception:
+        logger.exception("Failed to fetch electricity flows; skipping Bronze write")
+        return
 
-        write_bronze(
-            payload=payload,
-            stream_name="electricity_flows",
-            source_url=source_url,
-            data_root=config.data_root,
-            ingestion_ts=datetime.now(timezone.utc),
-        )
+    write_bronze(
+        payload=payload,
+        stream_name="electricity_flows",
+        source_url=source_url,
+        data_root=config.data_root,
+        ingestion_ts=datetime.now(timezone.utc),
+    )

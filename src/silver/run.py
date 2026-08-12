@@ -51,7 +51,7 @@ def run_silver(spark: SparkSession, config: Config) -> None:
             flows_df,
             f"{config.data_root}/silver/electricity_flows",
             ["year", "month", "day"],
-            merge_keys=["zone1", "zone2", "datetime"],
+            merge_keys=["zone1", "zone2", "direction", "datetime"],
         )
         save_state(
             config.data_root, {"electricity_flows": max(r["ingestion_timestamp"] for r in flow_records)}
