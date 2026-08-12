@@ -4,6 +4,9 @@ A PySpark + Delta Lake ETL pipeline that ingests France (FR) electricity data fr
 [Electricity Maps API](https://www.electricitymaps.com/) and processes it through a
 **Bronze → Silver → Gold** medallion architecture.
 
+See [`architecture/architecture.md`](architecture/architecture.md) for the high-level
+Data-to-LLM/RAG chatbot solution architecture (application view + infrastructure view).
+
 ## Architecture
 
 ```text
@@ -21,8 +24,10 @@ Electricity Maps API
         +-------------------+
         |                   |
         v                   v
-    Analytics          RAG / LLM chatbot (design only — see architecture/architecture.md)
+    Analytics          RAG / LLM chatbot (design only)
 ```
+
+RAG/LLM chatbot architecture (design only, not implemented): [`architecture/architecture.md`](architecture/architecture.md)
 
 ## Prerequisites
 
